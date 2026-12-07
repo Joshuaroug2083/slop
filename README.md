@@ -15,6 +15,7 @@ ZIP into your agent's project skills directory. Keep `SKILL.md` and the
 | --- | --- | --- |
 | Codex | `.agents/skills/slop/` | Select or mention `$slop`. [Codex skills](https://learn.chatgpt.com/docs/build-skills) |
 | Claude Code | `.claude/skills/slop/` | Type `/slop`. [Claude Code skills](https://code.claude.com/docs/en/skills) |
+| GitHub Copilot in VS Code | `.github/skills/slop/` | Select `/slop` in agent chat. [Copilot skills](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) |
 | OpenCode | `.opencode/skills/slop/` | Ask OpenCode to load and use the `slop` skill. [OpenCode skills](https://opencode.ai/docs/skills/) |
 | Other compatible agents | The agent's documented skills directory | Ask it to use Slop. [Agent Skills specification](https://agentskills.io/specification) |
 
