@@ -28,6 +28,14 @@ affected component. Label unknown deployment facts and unverified leads
 separately. Avoid claiming coverage for code paths or deployment state that
 were unavailable.
 
+## Use checker evidence
+
+If the repository has an approved scanner configuration, use the checker report
+to record the analyzer, exit status, and available locations or advisory IDs.
+A command that could not run leaves that surface unverified. A clean dependency
+report covers the dependencies it resolved. A source-level review still follows
+identity, input, and sensitive data through the application.
+
 ## Findings and remediation
 
 - Order findings by severity and use application impact, exposed data,
@@ -44,3 +52,14 @@ were unavailable.
 - Record which findings were fixed, which need follow-up, and any deployment,
   data, or compatibility decisions that require the maintainer. If there are no
   verified findings, state the reviewed surfaces and limits.
+
+## Worked example
+
+An authenticated reports route looks up a stored record. Confirm the route
+uses a server-provided identity and trace it to the data lookup. If the
+application requires tenant isolation, identify where the lookup enforces that
+boundary. When the control is missing, report the handler and lookup, name the
+affected tenants and data, and propose adding tenant scope at the shared
+lookup. Preserve the application's existing denied-response behavior. When a
+fix is authorized, verify in local tests that same-tenant access succeeds and
+access outside that tenant follows the expected denial behavior.

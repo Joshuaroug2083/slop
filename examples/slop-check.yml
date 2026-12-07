@@ -1,0 +1,29 @@
+name: Slop checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  slop:
+    name: Slop checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          path: project
+          persist-credentials: false
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: Joshuaroug2083/slop
+          ref: v0.2.0
+          path: slop-tool
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.11'
+      # Add the dependency setup your project's checks need here.
+      - name: Run required Slop checks
+        run: python slop-tool/skills/slop/scripts/slop.py check --root project --config slop.toml

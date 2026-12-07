@@ -1,0 +1,23 @@
+# Example for an npm project with a lockfile, Prettier, ESLint, and a test script.
+[[checks]]
+id = "format"
+kind = "format"
+command = ["node", "node_modules/prettier/bin/prettier.cjs", "--check", "."]
+
+[[checks]]
+id = "lint"
+kind = "lint"
+command = ["node", "node_modules/eslint/bin/eslint.js", ".", "--format", "json"]
+parser = "eslint"
+
+[[checks]]
+id = "tests"
+kind = "test"
+command = ["npm", "test"]
+
+[[checks]]
+id = "dependencies"
+kind = "security"
+command = ["npm", "audit", "--json"]
+parser = "npm-audit"
+required = false

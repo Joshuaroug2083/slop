@@ -1,0 +1,23 @@
+# Example for a project with a requirements.txt file and Ruff, pytest, and pip-audit installed.
+[[checks]]
+id = "format"
+kind = "format"
+command = ["{python}", "-m", "ruff", "format", "--check", "."]
+
+[[checks]]
+id = "lint"
+kind = "lint"
+command = ["{python}", "-m", "ruff", "check", "--output-format", "json", "."]
+parser = "ruff"
+
+[[checks]]
+id = "tests"
+kind = "test"
+command = ["{python}", "-m", "pytest", "-q"]
+
+[[checks]]
+id = "dependencies"
+kind = "security"
+command = ["{python}", "-m", "pip_audit", "-r", "requirements.txt", "--format", "json"]
+parser = "pip-audit"
+required = false

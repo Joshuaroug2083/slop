@@ -1,6 +1,13 @@
 # Loop recovery
 
-A loop is repeated work without new evidence. A deliberate retry after fixing a
+A loop is repeated work without new evidence. Compare saved [checker
+reports](checker.md) if they are available. A repeated snapshot and failure
+means the observed workspace and failure both match a prior attempt. A repeated
+failure across distinct snapshots means the edit failed to change the observed
+outcome. Check the runtime, generated files, configuration, or other state the
+checker could not see before making another edit.
+
+A deliberate retry after fixing a
 test runner, refreshing a generated asset, or changing the input can provide
 new evidence. Record what changed and verify that the intended entry point is
 being exercised.

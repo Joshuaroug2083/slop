@@ -1,62 +1,74 @@
 # Slop
 
-Slop is an open-source skill for people building software with AI coding agents.
-It helps your agent untangle existing code, document how it works, get unstuck
-when the same edit keeps coming back, and review the parts of your app that
-handle sensitive data or permissions.
+Slop helps coding agents clean up existing code, improve documentation, recover
+from repeated edits, and review application security. It includes an agent skill
+and a Python checker that runs your project tools and records the results.
 
-## Install
+## Install the skill
 
-Copy the whole [`skills/slop`](skills/slop) folder from a clone or downloaded
-ZIP into your agent's project skills directory. Keep `SKILL.md` and the
-`references` folder together. Start a new session in the target repository.
+Download the [latest release](https://github.com/Joshuaroug2083/slop/releases/latest)
+or clone this repository. The installable folder is [`skills/slop`](skills/slop).
+Copy that entire folder, including `SKILL.md`, `references`, and `scripts`, into
+the **project you want to work on**. Start a new agent session in that project.
 
-| Agent | Project path | How to use it |
+| Agent | Resulting path in your project | Invoke |
 | --- | --- | --- |
 | Codex | `.agents/skills/slop/` | Select or mention `$slop`. [Codex skills](https://learn.chatgpt.com/docs/build-skills) |
 | Claude Code | `.claude/skills/slop/` | Type `/slop`. [Claude Code skills](https://code.claude.com/docs/en/skills) |
 | GitHub Copilot in VS Code | `.github/skills/slop/` | Select `/slop` in agent chat. [Copilot skills](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) |
-| OpenCode | `.opencode/skills/slop/` | Ask OpenCode to load and use the `slop` skill. [OpenCode skills](https://opencode.ai/docs/skills/) |
-| Other compatible agents | The agent's documented skills directory | Ask it to use Slop. [Agent Skills specification](https://agentskills.io/specification) |
+| OpenCode | `.opencode/skills/slop/` | Ask OpenCode to load Slop. [OpenCode skills](https://opencode.ai/docs/skills/) |
 
-The skill itself has no package dependencies. It uses the checks and tools your
-agent can access in the target project.
+Other tools that support the Agent Skills format use their documented skill
+directory. [Agent Skills specification](https://agentskills.io/specification)
 
-## Try it
+## Run the checker
 
-Select Slop in your agent and give it a request with a clear scope.
+The checker needs Python 3.11 or newer. Your configured formatter, linter,
+tests, and security tools need to be available in the project environment.
+You can use the checker from a terminal or through the installed skill.
 
-> Clean up the order service and update its setup notes. Keep API behavior the
-> same and run the relevant tests.
+1. Copy a [Python configuration](examples/python/slop.toml) or
+   [JavaScript/TypeScript configuration](examples/javascript/slop.toml) into
+   your project as `slop.toml`.
+2. Review the commands and adapt them to your repository. Select check-only
+   formatters. Dependency auditors may need network access.
+3. Run the checker, using the path to the installed script. The Codex layout
+   below is one example.
 
-> The same test keeps failing after the agent rewrites the same function.
-> Inspect the current diff and find out what the test is actually running
-> before making another change.
+```sh
+python .agents/skills/slop/scripts/slop.py check --root . --config slop.toml
+```
 
-> Review the billing routes for security weaknesses. Rank the findings, show
-> the affected code, and give me a concrete fix for each. Leave the files
-> untouched.
+Use `--json` to save results for later comparison. Save each attempt outside
+the project or in a Git-ignored location. See the
+[checker reference](skills/slop/references/checker.md) for report fields,
+advisory checks, and how to compare attempts.
 
-> Fix the verified authorization findings in the billing routes and add local
-> regression coverage for allowed and denied access.
+## Use it with an agent
 
-## What you get
+> Clean up the invoice formatter and update its usage example. Preserve
+> legacy callers and run the project's configured checks before and after.
 
-- Smaller, readable edits that follow your project's conventions. Setup and
-  usage docs stay aligned with the code.
-- A checkpoint when the same failure or patch recurs. The agent checks its
-  assumptions and reports what would unblock it if evidence runs out.
-- Security findings tied to your application's trust boundaries. Reports include
-  the affected code, likely impact, and remediation, with limits stated where
-  coverage depends on tooling or deployment details.
+> The same tax test keeps failing after source rewrites. Compare the last
+> two attempts and find out which file the test actually runs.
 
-See the [design and validation plan](docs/design.md) for the release checks.
+> Review our billing routes for security weaknesses. Give me verified findings
+> with source locations and concrete fixes. Leave source files untouched.
+
+## Require Slop on pull requests
+
+Copy the [GitHub Actions example](examples/slop-check.yml) into your project's
+`.github/workflows/` directory. Add the tool and dependency setup for your
+project and commit a reviewed `slop.toml` at its root. After a successful run,
+configure the **Slop checks** job as a required status check on the target
+branch. Require review for changes to the workflow and configuration so the
+maintainers control what gets enforced. The example runs on pull requests with
+read-only repository access. [Required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
 
 ## Contributing
 
-Open an issue or pull request with a small, sanitized example, the intended
-outcome, and the result you observed. Keep real credentials and customer data
-out of examples.
+Run the [design and validation checks](docs/design.md) before submitting changes.
+Use disposable fixtures and sanitized examples in issues and pull requests.
 
 ## License
 
